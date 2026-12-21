@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        str = prompt("Enter String: ")
+        for(i=0;i<str.lenght;i++){
+            let count = 0
+            for(j=0;j<str.lenght;j++){
+                if(str[i] === str[j]){
+                    count++
+                }
+            }
+            if (count==1){
+                console.log(str[i])
+                break
+            }
+        }
+    </script>
+</body>
+</html>
