@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        num = prompt("Enter number")
+        result = ""
+        l = num.length -1
+        even = 0
+        max = 0
+        min = 9
+        for(i=0;i<l;i++){
+            dif = num[i] - num[i+1]
+            if(dif < 0){
+                dif*=-1
+            }
+            result = result + dif + " "
+            if(dif%2==0){
+                even ++
+            }
+            if(dif<min){
+                min = dif
+            }
+            if(dif>max){
+                max = dif
+            }
+        }
+        console.log("result",result)
+        console.log("Even Differences Count:",even)
+        console.log("Max Difference:",max)
+        if(min == max){
+            console.log("Uniform Difference")
+        }
+        else{
+            console.log("Non-Uniform Pattern")
+        }
+    </script>
+</body>
+</html>

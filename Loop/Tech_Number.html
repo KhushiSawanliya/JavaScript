@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let num = prompt("Enter number: ")
+        let n = num.length
+        if(num%2==0){
+            console.log("Not an even number")
+        }
+        else{
+            left = num.slice(0,n/2)
+            rigth = num.slice(n/2,n)
+            sum = Number(left) + Number(rigth)
+            console.log("First Half =",left)
+            console.log("Second Half =",rigth)
+            console.log("Sum =",sum)
+            console.log("Square =",sum*sum)
+            if(sum*sum == num){
+                console.log("Tech Number")
+            }
+            else{
+                console.log("Not a Tech Number")
+            }
+        }
+    </script>
+</body>
+</html>

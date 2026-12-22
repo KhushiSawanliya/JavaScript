@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        dif = ""
+        count = 0
+        mdif = 0
+        num = prompt("Enter num:")
+        for(i=0;i<num.length-1;i++){
+            d = num[i] - num[i+1]
+            if(d<0){
+                d*(-1)
+            }
+            dif += d
+            if(mdif<d){
+                mdif = d
+            }
+            if(d>2){
+                count ++
+            }
+        }
+        console.log("Differences:",dif)
+        console.log("Count (>2) =",count)
+        console.log("Max Difference =",mdif)
+        if(count == 0){
+            console.log("Smooth Number")
+        }
+        else{
+            console.log("Irregular Pattern")
+        }
+    </script>
+</body>
+</html>

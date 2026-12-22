@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        num = prompt("Enter a number: ")
+        MD = ""
+        count = 0
+        for(i=1;i<num.length-1;i++){
+            temp = Number(num[i+1]) + Number(num[i-1])
+            if(num[i]==temp){
+                MD = MD + num[i] + " "
+                count ++
+            }
+        }
+        console.log("Matching Digits:",MD)
+        console.log("Count:",count)
+        if(count != 0){
+            console.log("Neighbor Sum Pattern Found")
+        }
+        else{
+            console.log("Neighbor Sum Pattern Not Found")
+        }
+    </script>
+</body>
+</html>
