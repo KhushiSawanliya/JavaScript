@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let lst = []
+        let n = Number(prompt("enter number of element: "))
+        for(i=0;i<n;i++){
+            lst[i] = Number(prompt("enter element: "))
+        }
+        let prime = []
+        let l = 0
+        for(i of lst){
+            let flag = 0
+            for(j=2;j<i;j++){
+                if(i%j==0){
+                    flag = 1
+                }
+            }
+            if(flag == 0){
+                if(i>l){
+                    l = i
+                }
+                prime.push(i)
+            }
+        }
+        console.log("Prime NUmber:",prime)
+        console.log("Prime Count: ",prime.length)
+        console.log("Non-Prime Number: ",lst.length-prime.length)
+        console.log("Largest Prime Count: ",l)
+        console.log("Prime List: ",prime)
+        console.log("Sorted Prime List:",prime.sort) 
+    </script>
+</body>
+</html>

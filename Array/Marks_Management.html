@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        lst = []
+        let n = Number(prompt("enter number of element: "))
+        for(i=0;i<n;i++){
+            lst[i] = Number(prompt("enter element: "))
+        }
+        let hig = lst[0]
+        let low = lst[0]
+        let abv = 0
+        for(i of lst){
+            if(i>hig){
+                hig = i
+            }
+            if(i<low){
+                low = i
+            }
+            if(i>75){
+                abv++
+            }
+        }
+        console.log("Hidhest:",hig)
+        console.log("Lowest:",low)
+        console.log("Count Above 75:",abv)
+    </script>
+</body>
+</html>

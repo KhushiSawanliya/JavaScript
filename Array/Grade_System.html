@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let lst = []
+        let n = Number(prompt("enter number of element: "))
+        for(i=0;i<n;i++){
+            lst[i] = Number(prompt("enter element: "))
+        }
+        let a = []
+        let b = []
+        let c = []
+        let f = []
+        for(e of lst){
+            if(e>90){
+                a.push(e)
+            }
+            else{
+                if(e>75){
+                    b.push(e)
+                }
+                else{
+                    if(e>50){
+                        c.push(e)
+                    }
+                    else{
+                        f.push(e)
+                    }
+                }
+            }
+        }
+        console.log("===== STUDENT GRADE REPORT =====")
+        console.log("A Grade Students   :",a)
+        console.log("B Grade Students   :",b)
+        console.log("C Grade Students   :",c)
+        console.log("Fail Students      :",f)
+        console.log("--------------------------------")
+        console.log("A Count   :",a.length)
+        console.log("B Count   :",b.length)
+        console.log("C Count   :",c.length)
+        console.log("Fail Count:",f.length)
+        console.log("--------------------------------")
+        console.log("Total Students:",n)
+    </script>
+</body>
+</html>

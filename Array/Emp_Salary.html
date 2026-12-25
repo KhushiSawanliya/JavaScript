@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let lst = []
+        let l = []
+        let n = Number(prompt("enter number of element: "))
+        for(i=0;i<n;i++){
+            lst[i] = Number(prompt("enter element: "))
+        }
+        let avg = 0
+        for(i of lst){
+            if(i>=15000){
+               avg+=i
+               l.push(i) 
+            }
+        }
+        avg = avg/l.length
+        console.log("Average :",avg)
+        console.log("Above Average:")
+        for(i of l){
+            if(i>avg){
+                console.log("         ",i)
+            }
+        }
+    </script>
+</body>
+</html>

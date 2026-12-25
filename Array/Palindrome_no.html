@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let lst = []
+        let n = Number(prompt("enter number of element: "))
+        for(i=0;i<n;i++){
+            lst[i] = prompt("enter element: ")
+        }
+        let pl = []
+        let l = 0
+        for( i of lst){
+            let left = 0
+            let right = i.length -1
+            let flag = 0
+            while(left<right){
+                if(i[left]!=i[right]){
+                    flag = 1
+                }
+                right--
+                left++
+            }
+            if(flag == 0){
+                pl.push(i)
+                if(i>l){
+                    l = i
+                }
+            }
+        }
+        console.log("Palindromes:",pl)
+        console.log("Count:",pl.length)
+        console.log("Largest:",l)
+        console.log("Sorted:",pl.sort)
+    </script>
+</body>
+</html>
