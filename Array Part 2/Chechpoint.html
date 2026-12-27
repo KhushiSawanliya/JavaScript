@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let n = Number(prompt("Enter a no. of element: "))
+        let lst = []
+        for(i=0;i<n;i++){
+            lst[i] = Number(prompt("Enter Element: "))
+        }
+        let CP = 0
+        for(i=1;i<lst.length;i++){
+            if(lst[i]>lst[i-1]){
+                CP = i
+            }
+        }
+        console.log(CP)
+    </script>
+</body>
+</html>
