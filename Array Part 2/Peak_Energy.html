@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let n = Number(prompt("Enter a no. of element: "))
+        let lst = []
+        for(i=0;i<n;i++){
+            lst[i] = Number(prompt("Enter Element: "))
+        }
+        let S = 0
+        let P = 1
+        let CP = []
+        for(i=1;i<lst.length;i++){
+            if(lst[i]>lst[i-1] && lst[i]>lst[i+1]){
+                CP.push(lst[i])
+                S = S + lst[i]*lst[i]
+                P = P * lst[i]
+            }
+        }
+
+        let diff = 0
+        if(CP.length>0){
+            diff = CP[0] - CP[CP.length-1]
+            if(diff<0){
+                diff = diff * -1
+            }
+        }
+        let avg = S/CP.length
+        console.log("Peaks=",CP)
+        console.log("Sum of squares=",S)
+        console.log("Average =",avg)
+        console.log("Difference =",diff)
+    </script>
+</body>
+</html>
