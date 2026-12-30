@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function addMatrices(A, B) {
+            let result = []
+            for (let i = 0; i < A.length; i++) {
+                result[i] = []
+                for (let j = 0; j < A[0].length; j++) {
+                    result[i][j] = A[i][j] + B[i][j]
+                }
+            }
+            console.log("Result of Addition:")
+            console.table(result)
+        }
+
+        function subtractMatrices(A, B) {
+            let result = []
+            for (let i = 0; i < A.length; i++) {
+                result[i] = []
+                for (let j = 0; j < A[0].length; j++) {
+                    result[i][j] = A[i][j] - B[i][j]
+                }
+            }
+            console.log("Result of Subtraction:")
+            console.table(result)
+        }
+
+        function compareMatrices(A, B) {
+            let areEqual = true
+            for (let i = 0; i < A.length; i++) {
+                for (let j = 0; j < A[0].length; j++) {
+                    if (A[i][j] !== B[i][j]) {
+                        areEqual = false
+                        break
+                    }
+                }
+                if (!areEqual) {
+                    break
+                }
+            }
+            console.log("Result of Comparison:")
+            console.log(areEqual ? "Matrices are equal." : "Matrices are not equal.")
+        }
+
+        while (true) {
+            console.log(`Menu
+1. Add Two Matrices
+2. Subtract Two Matrices
+3. Compare Two Matrices
+4. Exit`)
+
+            n = Number(prompt("Enter your choice: "))
+
+            switch (n) {
+                case 1:
+                    if(A.length != B[0].length || A[0].length != B.length) {
+                        console.log("Matrices dimensions do not match for addition.")
+                        break
+                    }
+                    else{
+                        addMatrices(A,B)
+                        break
+                    }
+                    
+                case 2:
+                    if(A.length != B[0].length || A[0].length != B.length) {
+                        console.log("Matrices dimensions do not match for subtraction.")
+                        break
+                    }
+                    else{
+                        subtractMatrices(A,B)
+                        break
+                    }
+                case 3:
+                    compareMatrices(A,B)
+                    break
+                case 4:
+                    console.log("Exiting...")
+                    break
+                default:
+                    console.log("Invalid choice. Please try again.")
+            }
+
+            row = Number(prompt("Enter the number of rows: "))
+            col = Number(prompt("Enter the number of columns: "))
+            A = []
+            B = []
+
+            console.log("Enter elements for Matrix A:")
+            for (let i = 0; i < row; i++) {
+                A[i] = []
+                for (let j = 0; j < col; j++) {
+                    a = Number(prompt(`Enter element at position [${i}][${j}]: `))
+                    A[i][j] = a
+                }
+            }
+
+            console.log("Enter elements for Matrix B:")
+            for (let i = 0; i < row; i++) {
+                B[i] = []
+                for (let j = 0; j < col; j++) {
+                    b = Number(prompt(`Enter element at position [${i}][${j}]: `))
+                    B[i][j] = b
+                }
+            }
+        }
+    </script>
+</body>
+</html>
