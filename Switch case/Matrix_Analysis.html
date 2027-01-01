@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function isPrime(num) {
+            if (num <= 1) return false
+            for (let i = 2; i <= Math.sqrt(num); i++) {
+                if (num % i === 0) return false
+            }
+            return true
+        }
+
+        while (true) {
+            console.log(`Menu
+1. Count Prime Numbers Row-wise
+2. Count Perfect Numbers Column-wise
+3. Display Row-wise Sum
+4. Exit
+`)
+            n = Number(prompt("Enter your choice: "))
+            N = []
+
+            rows = Number(prompt("Enter number of rows: "))
+            cols = Number(prompt("Enter number of columns: "))
+
+            for (let i = 0; i < rows; i++) {
+                N[i] = []
+                for (let j = 0; j < cols; j++) {
+                    N[i][j] = Number(prompt(`Enter element N[${i}][${j}]: `))
+                }
+            }
+            
+            switch (n){
+                case 1:
+                    let primeCount = []
+                    for (let i = 0; i < rows; i++) {
+                        primeCount[i] = 0
+                        for (let j = 0; j < cols; j++) {
+                            if (isPrime(N[i][j])) {
+                                primeCount[i]++
+                            }
+                        }
+                    }
+                    console.log("Count of Prime Numbers Row-wise:")
+                    console.table(primeCount)
+                    break
+                case 2:
+                    let perfectCount = []
+                    for (let j = 0; j < cols; j++) {
+                        perfectCount[j] = 0
+                        for (let i = 0; i < rows; i++) {
+                            let sum = 0
+                            for (let k = 1; k <= N[i][j] / 2; k++) {
+                                if (N[i][j] % k === 0) {
+                                    sum += k
+                                }
+                            }
+                            if (sum === N[i][j] && N[i][j] !== 0) {
+                                perfectCount[j]++
+                            }
+                        }
+                    }
+                    console.log("Count of Perfect Numbers Column-wise:")
+                    console.table(perfectCount)
+                    break
+                case 3:
+                    let rowSum = []
+                    for (let i = 0; i < rows; i++) {
+                        rowSum[i] = 0
+                        for (let j = 0; j < cols; j++) {
+                            rowSum[i] += N[i][j]
+                        }
+                    }
+                    console.log("Row-wise Sum:")
+                    console.table(rowSum)
+                    break
+                case 4:
+                    console.log("Exiting...")   
+                    break
+                default:
+                    console.log("Invalid choice. Please try again.")
+            }
+        }
+    </script>
+</body>
+</html>

@@ -57,9 +57,34 @@
 
             n = Number(prompt("Enter your choice: "))
 
+            A = []
+            B = []
+
+            row = Number(prompt("Enter the number of rows for Matrix A: "))
+            col = Number(prompt("Enter the number of columns for Matrix A: "))
+            console.log("Enter elements for Matrix A:")
+            for (let i = 0; i < row; i++) {
+                A[i] = []
+                for (let j = 0; j < col; j++) {
+                    a = Number(prompt(`Enter element at position [${i}][${j}]: `))
+                    A[i][j] = a
+                }
+            }
+
+            row = Number(prompt("Enter the number of rows for Matrix B: "))
+            col = Number(prompt("Enter the number of columns for Matrix B: "))
+            console.log("Enter elements for Matrix B:")
+            for (let i = 0; i < row; i++) {
+                B[i] = []
+                for (let j = 0; j < col; j++) {
+                    b = Number(prompt(`Enter element at position [${i}][${j}]: `))
+                    B[i][j] = b
+                }
+            }
+            
             switch (n) {
                 case 1:
-                    if(A.length != B[0].length || A[0].length != B.length) {
+                    if(A.length != B.length) {
                         console.log("Matrices dimensions do not match for addition.")
                         break
                     }
@@ -69,7 +94,7 @@
                     }
                     
                 case 2:
-                    if(A.length != B[0].length || A[0].length != B.length) {
+                    if(A.length != B.length) {
                         console.log("Matrices dimensions do not match for subtraction.")
                         break
                     }
@@ -85,29 +110,6 @@
                     break
                 default:
                     console.log("Invalid choice. Please try again.")
-            }
-
-            row = Number(prompt("Enter the number of rows: "))
-            col = Number(prompt("Enter the number of columns: "))
-            A = []
-            B = []
-
-            console.log("Enter elements for Matrix A:")
-            for (let i = 0; i < row; i++) {
-                A[i] = []
-                for (let j = 0; j < col; j++) {
-                    a = Number(prompt(`Enter element at position [${i}][${j}]: `))
-                    A[i][j] = a
-                }
-            }
-
-            console.log("Enter elements for Matrix B:")
-            for (let i = 0; i < row; i++) {
-                B[i] = []
-                for (let j = 0; j < col; j++) {
-                    b = Number(prompt(`Enter element at position [${i}][${j}]: `))
-                    B[i][j] = b
-                }
             }
         }
     </script>
